@@ -13,6 +13,8 @@ def check(exe):
     exe = Path(exe).resolve(strict=True)
     root = Path(__file__).resolve().parent
     archive = CArchiveReader(str(exe))
+    if archive.extract("VERSION") != (root/"VERSION").read_bytes():
+        raise ValueError("La versión empaquetada no coincide con VERSION.")
     for name in ("orbit.ico","orbit_logo.png","Inter.ttf","OFL.txt"):
         if archive.extract(os.path.join("assets",name)) != (root/"assets"/name).read_bytes():
             raise ValueError("Recurso distinto del original: "+name)

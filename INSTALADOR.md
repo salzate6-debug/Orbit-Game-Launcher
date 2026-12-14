@@ -11,7 +11,7 @@ Usa Inno Setup 6.3 o posterior de la serie 6. Se probó con 6.7.4. Descarga ofic
 - build.bat --con-acceso añade un acceso de desarrollo al ejecutable de dist. Por defecto los accesos se crean al instalar, para evitar que apunten a una carpeta de compilación.
 - Si falta Inno Setup se conserva dist\OrbitLauncher.exe. Un instalador de una ejecución anterior no se actualiza en ese caso.
 
-Para cambiar la versión edita OrbitVersion en installer.iss o usa ISCC.exe /DOrbitVersion=1.0.1 installer.iss. Mantén AppId entre versiones.
+Para cambiar la versión edita VERSION en la raíz del proyecto (por ejemplo, 1.1.0) y recompila con build.bat. PyInstaller incorpora el archivo y el preprocesador de Inno Setup lo lee al compilar. Mantén AppId entre versiones. Si usas --solo-instalador, el ejecutable existente debe corresponder a VERSION.
 
 ## Instalación
 

@@ -25,6 +25,7 @@ from playtime import Playtime
 import sqlite3
 from PySide6.QtWidgets import QApplication
 from scanner import Scanner
+from updater import Updates, UpdateDialog
 
 STYLE = """
 QWidget {background:#101116;color:#eef0fa;font-size:15px}
@@ -105,6 +106,7 @@ class Window(QWidget):
     def __init__(self,library,icon,folder=None):
         super().__init__()
         self.lib = library
+        self.updates = Updates(self)
         self.items = {}
         self.by_id = {}
         self.covers = Covers(self,folder) if folder else None
@@ -182,6 +184,11 @@ class Window(QWidget):
         self.search.setClearButtonEnabled(True)
         self.search.addAction(glyph("scan"),QLineEdit.LeadingPosition)
         row(body,self.search,Action(self,"Agregar juego","add",self.add,"primary"))
+        self.update_notice = button("",self.show_updates)
+        self.update_notice.setObjectName("updateNotice")
+        self.update_notice.hide()
+        body.addWidget(self.update_notice)
+        self.updates.changed.connect(self.update_banner)
         self.heading = label("","title")
         self.info = label("")
         self.activity = button("",self.show_results)
@@ -313,6 +320,24 @@ class Window(QWidget):
         self.setStyleSheet(theme(STYLE,color,base))
         if hasattr(self,"fade"):
             self.density_changed(self.density)
+
+    def update_banner(self):
+        release = self.updates.release
+        self.update_notice.setVisible(bool(release))
+        if release:
+            self.update_notice.setText(f"Orbit {release.version} disponible   ·   Ver novedades y actualizar")
+            self.update_notice.setToolTip("Ver notas de la versión")
+
+    def show_updates(self,manual=False,parent=None):
+        if self._quitting:
+            return
+        panel = UpdateDialog(self,parent or self,manual)
+        panel.exec()
+        panel.deleteLater()
+        if panel.launched:
+            if parent:
+                parent.accept()
+            self.quit_orbit()
 
     def settings(self,account):
         panel = Settings(self,account)
@@ -1148,6 +1173,7 @@ class Window(QWidget):
             self.minimize_session()
             return
         self.tray.hide()
+        self.updates.stop()
         self.download_queue.stop()
         if self.covers:
             self.covers.reset()

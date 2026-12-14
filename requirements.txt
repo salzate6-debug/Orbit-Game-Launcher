@@ -3,3 +3,4 @@ PySide6-Essentials==6.12.1
 pywin32==312
 pyinstaller==6.22.3
 psutil==7.2.2
+# Actualizaciones: urllib, hashlib y comparación de versiones numéricas de Python.

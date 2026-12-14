@@ -3,6 +3,7 @@ from pathlib import Path
 root = Path(SPECPATH)
 resources = ("orbit.ico","orbit_logo.png","Inter.ttf","OFL.txt")
 data_files = [(str(root/"assets"/item),"assets") for item in resources]
+data_files.append((str(root/"VERSION"),"."))
 excluded = ["test","tests","unittest","doctest","pytest","tkinter","_tkinter",
             "idlelib","pydoc","IPython","jupyter","matplotlib","numpy","pandas",
             "PyQt5","PyQt6","PySide2","win32ui","pythonwin"]

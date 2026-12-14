@@ -13,6 +13,8 @@ def resource_path(relative):
         raise FileNotFoundError(f"No se encuentra el recurso de Orbit: {relative}")
     return file
 
+APP_VERSION = resource_path("VERSION").read_text(encoding="ascii").strip()
+
 def data_dir():
     local = os.environ.get("LOCALAPPDATA")
     if not local:

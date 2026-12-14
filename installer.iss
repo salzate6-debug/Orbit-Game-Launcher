@@ -1,8 +1,8 @@
 ﻿; Orbit Game Launcher — instalador x64 para Inno Setup 6.3 o posterior.
-; ISCC /DOrbitVersion=1.0.1 installer.iss permite cambiar la versión al compilar.
-#ifndef OrbitVersion
-  #define OrbitVersion "1.0.1"
-#endif
+; La aplicación y el asistente comparten el mismo archivo de versión.
+#define VersionHandle FileOpen(SourcePath + "VERSION")
+#define OrbitVersion FileRead(VersionHandle)
+#expr FileClose(VersionHandle)
 #define Product "Orbit Game Launcher"
 #define Binary "OrbitLauncher.exe"
 #define AppIdentity "Orbit.GameLauncher.Desktop"

@@ -4,7 +4,7 @@ import tempfile
 from PySide6.QtCore import QThread
 from PySide6.QtWidgets import QFileDialog,QMessageBox,QProgressBar
 import backup
-from paths import resource_path
+from paths import APP_VERSION,resource_path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont, QFontDatabase
 from PySide6.QtWidgets import (QDialog,QLabel,QVBoxLayout,QHBoxLayout,QTabWidget,
@@ -210,6 +210,13 @@ class Settings(QDialog):
         self.size_box.currentIndexChanged.connect(self.persist)
         tabs.setCurrentIndex(int(account))
         bottom = QHBoxLayout()
+        updates = QPushButton("Buscar actualizaciones")
+        updates.setAutoDefault(False)
+        updates.clicked.connect(self.open_updates)
+        bottom.addWidget(updates)
+        version = QLabel("v"+APP_VERSION)
+        version.setObjectName("muted")
+        bottom.addWidget(version)
         bottom.addStretch()
         for text,callback in [("Cancelar",self.reject),("Guardar cambios",self.save)]:
             b = QPushButton(text)
@@ -219,6 +226,12 @@ class Settings(QDialog):
             b.clicked.connect(callback)
             bottom.addWidget(b)
         layout.addLayout(bottom)
+
+    def open_updates(self):
+        if self.task.isRunning():
+            self.status.setText("Espera a que termine la conexión de la cuenta.")
+            return
+        self.w.show_updates(manual=True,parent=self)
 
     def transfer(self, restoring):
         w = self.w

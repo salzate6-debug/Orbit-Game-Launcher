@@ -53,6 +53,14 @@ Si el juego usa un lanzador intermedio, abre **Editar juego → Proceso o carpet
 - En **Configuración → Respaldo de datos** puedes crear o restaurar un ZIP de la biblioteca y sus portadas. La restauración reemplaza la biblioteca actual tras validarla y pedir confirmación. El ZIP contiene rutas y argumentos sin cifrar. Usa solo copias de confianza. Los juegos instalados, sus partidas guardadas y las credenciales se gestionan por separado.
 - El registro por correo y el acceso con Google o GitHub requieren un proyecto Supabase configurado. Consulta [CUENTAS.md](CUENTAS.md). [La plantilla de entorno](.env.example) enumera los nombres de las variables. Orbit lee el entorno del proceso y no carga archivos `.env` automáticamente. Las claves privadas de servidor y SMTP pertenecen únicamente al servidor del boletín.
 
+## Actualizaciones integradas
+
+A partir de Orbit 1.1.0, al arrancar se consulta en segundo plano la [última versión estable de GitHub](https://github.com/salzate6-debug/Orbit-Game-Launcher/releases/latest). La petición no incluye tu biblioteca ni tus datos de cuenta. También puedes abrir **Configuración → Buscar actualizaciones**. Si usas 1.0.0 descarga el instalador de 1.1.0 manualmente la primera vez.
+
+Cuando haya una versión superior, abre el aviso de la biblioteca para leer las notas. **Actualizar ahora** descarga el instalador oficial en una subcarpeta temporal. Puedes cancelar mientras se descarga. Orbit comprueba la ruta de publicación, el tamaño y el SHA-256 que comunica GitHub, abre el asistente y cierra el launcher. Completa la instalación en la misma ubicación y con el mismo tipo de instalación. Si utilizas un ejecutable portátil, el asistente instala una copia independiente. Para mantener el formato portátil descarga el nuevo ejecutable de Releases.
+
+Termina la partida y espera a que termine el escaneo antes de actualizar. Si falla la conexión o GitHub limita las consultas, puedes seguir usando Orbit y reintentar desde Configuración.
+
 ## Desarrollo en Windows
 
 Usa Python 3.11 o posterior de 64 bits. La compilación automatizada utiliza Python 3.14. Desde PowerShell, en la raíz del proyecto, ejecuta lo siguiente.
@@ -82,11 +90,11 @@ Si solo necesitas regenerar el instalador, usa `.\build.bat --solo-instalador`. 
 
 ## Publicar una versión
 
-El [flujo de publicación](.github/workflows/release.yml) se activa al subir una etiqueta `vX.Y.Z`. Desde la revisión de `main` que quieras publicar, elige una versión nueva y ejecuta, por ejemplo, los siguientes comandos.
+El [flujo de publicación](.github/workflows/release.yml) se activa al subir una etiqueta `vX.Y.Z`. Actualiza el archivo VERSION con la versión numérica sin prefijo y confirma los cambios en main antes de crear la etiqueta. La compilación se detiene si el tag y el contenido de VERSION no coinciden.
 
 ```powershell
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 GitHub Actions ejecuta las pruebas en Windows, verifica el portable y compila el instalador con la versión de la etiqueta. Si todo termina correctamente, un segundo trabajo publica ambos ejecutables en Releases. Utiliza el token automático de GitHub y solo ese trabajo recibe permiso de escritura. Mantén protegidas las etiquetas de publicación y revisa los cambios del workflow antes de etiquetar.

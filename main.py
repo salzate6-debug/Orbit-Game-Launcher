@@ -49,8 +49,11 @@ def main():
         from signin import SignIn
         app.setQuitOnLastWindowClosed(False)
         gate = SignIn(window,True)
+        QTimer.singleShot(500,window,window.updates.check)
         if not gate.exec():
             gate.task.wait()
+            window.updates.stop()
+            library.db.close()
             return 0
         app.aboutToQuit.connect(lambda:gate.task.wait())
     if test:
@@ -73,7 +76,13 @@ def main():
         if shell.GetCurrentProcessExplicitAppUserModelID()!=APP_ID:
             return 6
         QTimer.singleShot(350,window.close)
-    return app.exec()
+    try:
+        return app.exec()
+    finally:
+        window.updates.stop()
+        library.db.close()
+        if not test:
+            lock.unlock()
 
 if __name__=="__main__":
     sys.exit(main())

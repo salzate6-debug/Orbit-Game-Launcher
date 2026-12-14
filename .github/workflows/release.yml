@@ -35,6 +35,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Comprobar que la etiqueta coincide con la versión de Orbit
+        run: |
+          if ((Get-Content VERSION -Raw).Trim() -cne $env:ORBIT_VERSION) {
+            throw 'La etiqueta no coincide con VERSION. Actualiza VERSION antes de etiquetar.'
+          }
+
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.14'
@@ -74,7 +80,7 @@ jobs:
             if ($process.ExitCode) { throw "Inno Setup terminó con código $($process.ExitCode)" }
             $iscc = Join-Path $dir 'ISCC.exe'
           }
-          & $iscc "/DOrbitVersion=$env:ORBIT_VERSION" installer.iss
+          & $iscc installer.iss
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Path release | Out-Null
           Copy-Item dist/OrbitLauncher.exe, installer_output/OrbitLauncher_Setup.exe -Destination release -ErrorAction Stop
